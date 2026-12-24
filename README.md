@@ -1,3 +1,7 @@
+> [!NOTE]
+> **Newer flagship available:** Run [DeepSeek-V4.1-Flash-1214 EXL3 (58.61 tok/s C1 prose, 5,000 tok/s 64K prefill, 50.7 s cold boot)](https://github.com/sfxnz/DeepSeek-V4.1-Flash-1214-EXL3-2.78bpw-vLLM-2x-DGX-Spark).
+> Browse all 1x and 2x NVIDIA DGX Spark recipes in [**spark-recipes**](https://github.com/sfxnz/spark-recipes).
+
 # Serve DeepSeek-V4.1-Flash EXL3 on 2× DGX Spark
 
 Serve an EXL3 pack of [deepseek-ai/DeepSeek-V4.1-Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash) across two NVIDIA DGX Spark (GB10) nodes at tensor-parallel 2.
