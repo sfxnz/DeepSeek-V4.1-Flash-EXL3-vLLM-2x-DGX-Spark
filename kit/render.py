@@ -6,11 +6,11 @@
 #   python3 kit/render.py --strict   also exit 1 when a measured row has no evidence file
 #
 # recipe.yaml is the source of truth. Nothing outside these markers is touched:
-#   run.sh     # BEGIN generated from recipe.yaml — edit recipe.yaml and run kit/render.py
+#   run.sh     # BEGIN generated from recipe.yaml \u2014 edit recipe.yaml and run kit/render.py
 #              # END generated
-#   README.md  <!-- BEGIN generated defaults from recipe.yaml — edit recipe.yaml and run kit/render.py -->
+#   README.md  <!-- BEGIN generated defaults from recipe.yaml - edit recipe.yaml and run kit/render.py -->
 #              <!-- END generated defaults -->
-#              <!-- BEGIN generated measured from recipe.yaml — edit recipe.yaml and run kit/render.py -->
+#              <!-- BEGIN generated measured from recipe.yaml - edit recipe.yaml and run kit/render.py -->
 #              <!-- END generated measured -->
 #
 # Inside the run.sh block every NAME="${NAME:-value}" line takes its value from serve.env; comment and
@@ -24,21 +24,23 @@ from pathlib import Path
 
 import yaml
 
-RUN_BEGIN = "# BEGIN generated from recipe.yaml — edit recipe.yaml and run kit/render.py"
+RUN_BEGIN = "# BEGIN generated from recipe.yaml \u2014 edit recipe.yaml and run kit/render.py"
 RUN_END = "# END generated"
 DEFAULT_LINE = re.compile(r'^([A-Z][A-Z0-9_]*)="\$\{\1:-.*\}"$')
 PLACEHOLDER = re.compile(r"\{([A-Z][A-Z0-9_]*)\}")
 DEFAULTS_HEADER = ["| Setting | Value |", "|---|---|"]
+# These historical rows lack verified prose, thinking and sampling metadata.
 MEASURED_HEADER = [
-    "| Phase | Concurrency | Decode tok/s (median per stream) | Aggregate tok/s | TTFT p50 |",
-    "|---|---|---:|---:|---:|",
+    "Decode speed is pending a verified prose run at `T=0.7-1.0` with thinking on.", "",
+    "| Phase | Concurrency | TTFT p50 |",
+    "|---|---|---:|",
 ]
 NO_EVIDENCE = ("", "null", "~")  # BaseLoader keeps `null` as the string "null"
 
 
 def md_markers(name):
     return (
-        f"<!-- BEGIN generated {name} from recipe.yaml — edit recipe.yaml and run kit/render.py -->",
+        f"<!-- BEGIN generated {name} from recipe.yaml - edit recipe.yaml and run kit/render.py -->",
         f"<!-- END generated {name} -->",
     )
 
@@ -95,7 +97,7 @@ def render_readme(text, recipe):
     lines[start:stop] = DEFAULTS_HEADER + rows
     start, stop = find_block(lines, *md_markers("measured"), "README.md")
     rows = [
-        f"| {r['phase']} | {r['concurrency']} | {r['decode']} | {r['aggregate']} | {r['ttft_p50']} s |"
+        f"| {r['phase']} | {r['concurrency']} | {r['ttft_p50']} s |"
         for r in recipe["measured"]["decode"]["rows"]
     ]
     lines[start:stop] = MEASURED_HEADER + rows
